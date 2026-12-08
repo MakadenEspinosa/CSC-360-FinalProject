@@ -2,31 +2,54 @@
 
 ## DogAdoption Application
 
-This project is a simple C# application demonstrating the use of the Factory Design Pattern. The main focus is on how to encapsulate object creation logic, making the codebase more modular and easier to extend.
+This C# console application demonstrates one design pattern from each category using a dog-adoption example:
 
-### Features
-
-- Demonstrates the Factory Design Pattern in a practical scenario.
-- Simulates process where different types of dogs can be created using the Factory Pattern.
-
-### How It Works
-
-The application uses a factory class to create instances of different dog breeds based on user input or program logic. This approach decouples the client code from the specific classes of dogs, adhering to the Factory Pattern principles.
+- **Creational:** Factory Method creates dogs.
+- **Structural:** Decorator adds information to a dog.
+- **Behavioral:** Strategy chooses how dogs are displayed.
 
 ### How to Run
 
 1. Clone the repository.
 2. Open the solution in Visual Studio 2022.
-3. Build and run the project.
+3. Build and run the project with .NET 8 installed.
+
+Alternatively, run `dotnet run --project DogAdoption\DogAdoption\DogAdoption.csproj` from the repository root.
+
+Enter `1` for brief output or `2` for detailed output. After displaying both dogs, the program shows a separate before-and-after decorator demonstration using detailed output. Its vaccination status is sample data.
+
+### Unit Tests
+
+The xUnit tests cover factory-created breeds, decorator behavior and null handling, and strategy selection and output. Run them from the repository root with:
+
+```powershell
+dotnet test .\DogAdoption\DogAdoption.sln --logger "console;verbosity=normal"
+```
+
+The first run restores the test packages. In Visual Studio, open the solution and use **Test > Test Explorer** to run and show the tests. The interactive menu is not covered by these unit tests.
 
 ### Project Structure
 
 - `DogAdoption/` - Contains the main application code, including the factory and dog classes.
+- `DogAdoption/DogAdoption.Tests/` - Contains unit tests for the three patterns.
 - `README.md` - Project documentation.
 
-### Factory Pattern Overview
+### Factory Method: Dog Creation
 
-The Factory Pattern is used to create objects without specifying the exact class of object that will be created. In this project, it allows for easy addition of new dog breeds without modifying the client code.
+- `DogFactory` is the abstract creator and defines `CreateDog`.
+- `DachshundFactory` and `YorkieFactory` are concrete creators.
+- `IDog` is the product interface; `Dachshund` and `YorkshireTerrier` are concrete products.
+
+Each factory encapsulates creation of its dog. Adding another breed requires a product and factory, plus a change to the client to select or use the new factory.
+
+### Decorator: Vaccination Information
+
+- `IDog` is the component interface; `Dachshund` and `YorkshireTerrier` are concrete components.
+- `DogDecorator` implements `IDog` and delegates to a wrapped dog.
+- `VaccinatedDogDecorator` adds vaccination information to the wrapped dog's description.
+- `Program` is the client: it wraps a factory-created dog and displays it before and after decoration.
+
+The original dog is unchanged. Other decorators can add different information without creating a subclass for every combination of breed and feature.
 
 ### Strategy Pattern: Dog Display
 

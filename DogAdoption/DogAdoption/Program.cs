@@ -44,6 +44,19 @@
             DogFactory yorkieFactory = new YorkieFactory();
             IDog yorkie = yorkieFactory.CreateDog();
             display.Display(yorkie);
+
+            // Use detailed output so the decorator's added information is visible in both modes.
+            DogDisplay decoratorDisplay = new DogDisplay(new DetailedDogDisplayStrategy());
+            Console.WriteLine("\nDecorator demonstration (sample vaccination status):");
+            Console.WriteLine("Before decoration:");
+            decoratorDisplay.Display(dachshund);
+
+            IDog vaccinatedDog = new VaccinatedDogDecorator(dachshund);
+            Console.WriteLine("After decoration:");
+            decoratorDisplay.Display(vaccinatedDog);
+
+            Console.WriteLine("\nPress Enter to exit.");
+            Console.ReadLine();
         }
     }
 }
